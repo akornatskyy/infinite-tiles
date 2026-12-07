@@ -1,20 +1,17 @@
 import Rectangle from '../../lib/math/rectangle';
 import StaggeredMap from '../../lib/staggered-map';
-import {
-  StaggeredMapRenderer
-} from '../../lib/staggered-map/renderer';
+import {StaggeredMapRenderer} from '../../lib/staggered-map/renderer';
 import draggable from '../../lib/draggable';
 
 import Sphere from '../assets/sphere';
 import DemoController from './demo-controller';
 import MapRenderer from './map-renderer';
 
-
 const TILE_SIZE = {
   width: 128,
   halfWidth: 64,
   height: 64,
-  halfHeight: 32
+  halfHeight: 32,
 };
 
 const BOUNDS = new Rectangle(0, 0, TILE_SIZE.width * 3, TILE_SIZE.height * 3);
@@ -44,11 +41,14 @@ export default class DemoScreen {
 
     this.map = new StaggeredMap(game.api, TILE_SIZE, BOUNDS);
     this.mapRenderer = new StaggeredMapRenderer(
-        this.map,
-        new MapRenderer(game.ctx, this.map.storage, TILE_SIZE, BOUNDS, debug));
+      this.map,
+      new MapRenderer(game.ctx, this.map.storage, TILE_SIZE, BOUNDS, debug),
+    );
 
     draggable(this.game.canvas).addEventListener(
-        'mousedrag', this.onmousedrag.bind(this));
+      'mousedrag',
+      this.onmousedrag.bind(this),
+    );
 
     this.controller = new DemoController(this);
   }
@@ -61,14 +61,18 @@ export default class DemoScreen {
   update(delta) {
     this.controller.update(delta);
     this.map.update();
-    this.objects.forEach(o => o.update(delta));
+    this.objects.forEach((o) => o.update(delta));
   }
 
   draw() {
     this.game.ctx.clearRect(
-        0, 0, this.game.canvas.width, this.game.canvas.height);
+      0,
+      0,
+      this.game.canvas.width,
+      this.game.canvas.height,
+    );
     this.mapRenderer.draw();
-    this.objects.forEach(o => o.draw());
+    this.objects.forEach((o) => o.draw());
   }
 
   onmousedrag(e) {
@@ -88,9 +92,9 @@ export default class DemoScreen {
 
   onplace(p) {
     console.log('demo > onplace: %o', p);
-    p.objects.forEach(o => {
+    p.objects.forEach((o) => {
       const id = o.id;
-      const index = this.objects.findIndex(o => o.id === id);
+      const index = this.objects.findIndex((o) => o.id === id);
       if (index >= 0) {
         const sphere = this.objects[index];
         sphere.tile.x = o.x;
@@ -98,7 +102,7 @@ export default class DemoScreen {
       } else {
         const sphere = new Sphere(this.game.ctx, this.map.viewport, {
           x: o.x,
-          y: o.y
+          y: o.y,
         });
         sphere.id = o.id;
         this.objects.unshift(sphere);
@@ -108,8 +112,8 @@ export default class DemoScreen {
 
   onremove(p) {
     console.log('demo > onremove: %o', p);
-    p.objects.forEach(id => {
-      const index = this.objects.findIndex(o => o.id === id);
+    p.objects.forEach((id) => {
+      const index = this.objects.findIndex((o) => o.id === id);
       if (index >= 0) {
         const sphere = this.objects.splice(index, 1)[0];
         if (this.sphere === sphere) {
@@ -122,17 +126,21 @@ export default class DemoScreen {
   onmove(p) {
     console.log('demo > onmove: %o', p);
     const ts = Date.now() / 1000.0 + this.game.delta;
-    p.objects.forEach(o => {
+    p.objects.forEach((o) => {
       const id = o.id;
-      const index = this.objects.findIndex(o => o.id === id);
+      const index = this.objects.findIndex((o) => o.id === id);
       if (index >= 0) {
         const sphere = this.objects.splice(index, 1)[0];
         this.objects.push(sphere);
         const elapsed = ts - o.time;
-        sphere.moveTo({
-          x: o.x,
-          y: o.y
-        }, o.duration, elapsed);
+        sphere.moveTo(
+          {
+            x: o.x,
+            y: o.y,
+          },
+          o.duration,
+          elapsed,
+        );
       }
     });
   }
@@ -140,7 +148,7 @@ export default class DemoScreen {
   onmoved(p) {
     console.log('demo > onmoved: %o', p);
     const id = p.id;
-    const index = this.objects.findIndex(o => o.id === id);
+    const index = this.objects.findIndex((o) => o.id === id);
     if (index >= 0) {
       const sphere = this.objects.splice(index, 1)[0];
       this.objects.unshift(sphere);

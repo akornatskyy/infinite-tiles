@@ -5,26 +5,26 @@ const TerserPlugin = require('terser-webpack-plugin');
 
 const plugins = [
   new HtmlPlugin({
-    title: pkg.description
-  })
+    title: pkg.description,
+  }),
 ];
 
 module.exports = (env, argv) => {
-  const api = env && env.API || 'mock';
+  const api = (env && env.API) || 'mock';
   const devMode = argv.mode !== 'production';
   const config = {
     mode: argv.mode ? argv.mode : 'development',
     entry: {
-      app: pkg.main
+      app: pkg.main,
     },
     output: {
       filename: 'js/[name].[chunkhash:5].js',
-      path: path.resolve(__dirname, 'dist')
+      path: path.resolve(__dirname, 'dist'),
     },
     resolve: {
       alias: {
-        api: './api/' + api
-      }
+        api: './api/' + api,
+      },
     },
     devtool: devMode ? 'source-map' : undefined,
     plugins: plugins,
@@ -34,9 +34,9 @@ module.exports = (env, argv) => {
           lib: {
             name: 'lib',
             chunks: 'all',
-            test: /[\\/]node_modules[\\/]|[\\/]lib[\\/]/
-          }
-        }
+            test: /[\\/]node_modules[\\/]|[\\/]lib[\\/]/,
+          },
+        },
       },
       minimizer: [
         new TerserPlugin({
@@ -46,7 +46,7 @@ module.exports = (env, argv) => {
               comments: false,
             },
           },
-        })
+        }),
       ],
     },
     module: {
@@ -54,21 +54,21 @@ module.exports = (env, argv) => {
         {
           test: /\.js$/,
           exclude: /node_modules/,
-          loader: 'babel-loader'
+          loader: 'babel-loader',
         },
         {
           test: /\.(jpg|png)$/,
           loader: 'file-loader',
           options: {
             name: '[path][name].[md5:contenthash:base58:5].[ext]',
-          }
-        }
-      ]
+          },
+        },
+      ],
     },
     devServer: {
       host: '127.0.0.1',
-      compress: true
-    }
+      compress: true,
+    },
   };
 
   if (api === 'ws' && env.WS_HOST) {
@@ -79,8 +79,8 @@ module.exports = (env, argv) => {
         search: 'host = .+$',
         replace: `host = "${env.WS_HOST}"`,
         flags: 'm',
-        strict: true
-      }
+        strict: true,
+      },
     });
   }
 

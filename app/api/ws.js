@@ -31,17 +31,17 @@ export default class WebSocketAPI {
   send(packet) {
     console.log('api > send: %o', packet);
     const message = mp.encode(packet);
-    if (this.ws.readyState === 1 /* OPEN */ ) {
+    if (this.ws.readyState === 1 /* OPEN */) {
       this.ws.send(message);
     } else {
       this.queue.push(message);
     }
   }
 
-  onopen(e) {
+  onopen() {
     this.eventEmitter.emit('open');
     if (this.queue.length > 0) {
-      this.queue.forEach(p => this.ws.send(p));
+      this.queue.forEach((p) => this.ws.send(p));
       this.queue = [];
     }
   }
@@ -51,7 +51,7 @@ export default class WebSocketAPI {
     this.eventEmitter.emit(packet.t, packet);
   }
 
-  onclose(e) {
+  onclose() {
     this.eventEmitter.emit('close');
     setTimeout(() => this.connect(), 1500);
   }

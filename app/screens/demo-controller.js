@@ -21,7 +21,7 @@ class Spring {
     let kx = 0;
     let ky = 0;
     if (s > 0) {
-      const k = this.k * s / l;
+      const k = (this.k * s) / l;
       kx = k * x;
       ky = k * y;
     }
@@ -48,7 +48,7 @@ export default class DemoController {
       pos: this.viewport.position,
       k: -0.25,
       b: -0.05,
-      l: 128 * 4
+      l: 128 * 4,
     });
   }
 
@@ -80,17 +80,21 @@ export default class DemoController {
     const objects = this.screen.objects;
     const x = Math.floor(Math.random() * tiles.width + 1) + tiles.left;
     const y = Math.floor(Math.random() * tiles.height + 1) + tiles.top;
-    if (objects.find(
-        o => (!o.moving && o.tile.x === x && o.tile.y === y) ||
-        (o.moving && o.target.x === x && o.target.y === y))) {
+    if (
+      objects.find(
+        (o) =>
+          (!o.moving && o.tile.x === x && o.tile.y === y) ||
+          (o.moving && o.target.x === x && o.target.y === y),
+      )
+    ) {
       return;
     }
 
-    if (objects.length < tiles.width * tiles.height / 2) {
+    if (objects.length < (tiles.width * tiles.height) / 2) {
       this.api.send({
         t: 'place',
         x: x,
-        y: y
+        y: y,
       });
     } else {
       const o = objects[Math.floor(Math.random() * objects.length)];
@@ -99,7 +103,7 @@ export default class DemoController {
           t: 'move',
           id: o.id,
           x: x,
-          y: y
+          y: y,
         });
       }
     }

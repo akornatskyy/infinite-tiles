@@ -40,7 +40,7 @@ export default class Game {
   onopen() {
     this.ping();
     this.timer = setInterval(this.ping, 10000);
-    window.requestAnimationFrame(ts => {
+    window.requestAnimationFrame((ts) => {
       this.ts = ts;
       this.render(ts);
     });
@@ -56,7 +56,7 @@ export default class Game {
   ping() {
     this.api.send({
       t: 'ping',
-      time: now()
+      time: now(),
     });
   }
 
@@ -68,7 +68,10 @@ export default class Game {
     const delta = p.ts - t;
     this.delta = delta + latency;
 
-    console.log('game > latency: %sms; delta: %ss',
-        (latency * 1000).toFixed(1), this.delta.toFixed(6));
+    console.log(
+      'game > latency: %sms; delta: %ss',
+      (latency * 1000).toFixed(1),
+      this.delta.toFixed(6),
+    );
   }
 }

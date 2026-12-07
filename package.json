@@ -5,7 +5,7 @@
   "main": "./index.js",
   "scripts": {
     "start": "webpack serve",
-    "lint": "eslint index.js webpack.config.js app/ lib/ --ext .js",
+    "lint": "oxlint --deny-warnings",
     "build": "rm -rf dist && webpack",
     "test": "jest"
   },
@@ -20,24 +20,29 @@
   },
   "homepage": "https://github.com/akornatskyy/infinite-tiles",
   "dependencies": {
-    "msgpack-lite": "^0.1.26"
+    "msgpack-lite": "^0.2.4"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.0",
-    "@babel/preset-env": "^7.29.2",
-    "@types/jest": "^29.5.14",
-    "babel-jest": "^29.7.0",
-    "babel-loader": "^10.1.1",
-    "eslint": "^8.57.1",
-    "eslint-config-google": "^0.14.0",
+    "@babel/core": "^7.29",
+    "@babel/preset-env": "^7.29",
+    "@types/jest": "^30.0.0",
+    "babel-jest": "^30.5.2",
     "file-loader": "^6.2.0",
-    "html-webpack-plugin": "^5.6.6",
-    "jest": "^29.7.0",
-    "png-js": "^1.0.0",
+    "html-webpack-plugin": "^5.6.8",
+    "jest": "^30.5.2",
+    "babel-loader": "^10.1.1",
+    "oxlint": "^1.97.0",
+    "png-js": "^1.1.0",
     "string-replace-loader": "^3.3.0",
-    "terser-webpack-plugin": "^5.4.0",
-    "webpack": "^5.105.4",
-    "webpack-cli": "^6.0.1",
-    "webpack-dev-server": "^5.2.3"
+    "terser-webpack-plugin": "^5.6.1",
+    "webpack": "^5.113.0",
+    "webpack-cli": "7.3.1",
+    "webpack-dev-server": "^6.2.1"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "all",
+    "bracketSpacing": false,
+    "printWidth": 80
   }
 }

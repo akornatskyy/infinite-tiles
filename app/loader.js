@@ -1,5 +1,5 @@
 export default class Loader {
-  constructor(resources, owner=null) {
+  constructor(resources, owner = null) {
     this.resources = resources;
     this.owner = owner || {};
   }

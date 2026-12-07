@@ -2,7 +2,7 @@ name: tests
 
 on:
   schedule:
-    - cron: "0 4 * * 0"  # At 04:00 on Sunday.
+    - cron: '0 4 * * 0' # At 04:00 on Sunday.
   push:
     branches:
       - master
@@ -10,15 +10,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     strategy:
       matrix:
-        node-version: [24, 25]
-
+        node-version: [24, 26]
     steps:
-      - uses: actions/checkout@v6
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm

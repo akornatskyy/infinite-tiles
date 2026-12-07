@@ -1,6 +1,6 @@
 import EventEmitter from 'events';
 
-const toxic = f => setTimeout(f, 750 + Math.random() * 500);
+const toxic = (f) => setTimeout(f, 750 + Math.random() * 500);
 const newid = () => Math.random().toString(36).substring(2);
 
 export default class MockAPI {
@@ -54,7 +54,7 @@ class Controller {
   ping(p) {
     this.eventEmitter.emit('pong', {
       tc: p.time,
-      ts: Date.now() / 1000.0
+      ts: Date.now() / 1000.0,
     });
   }
 
@@ -73,7 +73,7 @@ class Controller {
 
     this.eventEmitter.emit('tiles', {
       ref: p.ref,
-      data: data
+      data: data,
     });
   }
 
@@ -81,11 +81,13 @@ class Controller {
     const id = newid();
     this.objects.push(id);
     this.eventEmitter.emit('place', {
-      objects: [{
-        id: id,
-        x: p.x,
-        y: p.y
-      }]
+      objects: [
+        {
+          id: id,
+          x: p.x,
+          y: p.y,
+        },
+      ],
     });
   }
 
@@ -100,21 +102,25 @@ class Controller {
     const t = Math.floor(ts / 1000.0);
     const duration = 1 + Math.floor(Math.random() * 5);
     this.eventEmitter.emit('move', {
-      objects: [{
-        id: id,
-        x: p.x,
-        y: p.y,
-        time: t + 1,
-        duration: duration
-      }]
+      objects: [
+        {
+          id: id,
+          x: p.x,
+          y: p.y,
+          time: t + 1,
+          duration: duration,
+        },
+      ],
     });
-    setTimeout(() => {
-      this.objects.push(id);
-      this.eventEmitter.emit('moved', {
-        id: id
-      });
-    },
-    duration * 1000 + (ts - t * 1000));
+    setTimeout(
+      () => {
+        this.objects.push(id);
+        this.eventEmitter.emit('moved', {
+          id: id,
+        });
+      },
+      duration * 1000 + (ts - t * 1000),
+    );
   }
 
   recycle() {
@@ -128,7 +134,7 @@ class Controller {
     }
 
     this.eventEmitter.emit('remove', {
-      objects: this.objects.splice(0, n)
+      objects: this.objects.splice(0, n),
     });
   }
 }

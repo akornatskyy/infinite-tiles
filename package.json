@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.29",
-    "@babel/preset-env": "^7.29",
+    "@babel/preset-env": "^8.1",
     "@types/jest": "^30.0.0",
     "babel-jest": "^30.5.2",
     "file-loader": "^6.2.0",

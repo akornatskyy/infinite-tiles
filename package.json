@@ -32,7 +32,7 @@
     "jest": "^30.5.2",
     "babel-loader": "^10.1.1",
     "oxlint": "^1.97.0",
-    "png-js": "^1.1.0",
+    "png-js": "^3.0.0",
     "string-replace-loader": "^3.3.0",
     "terser-webpack-plugin": "^5.6.1",
     "webpack": "^5.113.0",

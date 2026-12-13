@@ -52,11 +52,6 @@ module.exports = (env, argv) => {
     module: {
       rules: [
         {
-          test: /\.js$/,
-          exclude: /node_modules/,
-          loader: 'babel-loader',
-        },
-        {
           test: /\.(jpg|png)$/,
           loader: 'file-loader',
           options: {

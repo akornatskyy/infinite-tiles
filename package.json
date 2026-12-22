@@ -23,7 +23,7 @@
     "msgpack-lite": "^0.2.4"
   },
   "devDependencies": {
-    "@babel/core": "^7.29",
+    "@babel/core": "^8.1",
     "@babel/preset-env": "^7.29",
     "@types/jest": "^30.0.0",
     "babel-jest": "^30.5.2",
